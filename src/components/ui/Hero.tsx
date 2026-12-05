@@ -30,8 +30,8 @@ export default function Hero() {
       id="top"
       className="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl w-full">
-        <div className="max-w-3xl">
+      <div className="mx-auto max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+        <div className="lg:col-span-7">
           {/* Status Badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -159,6 +159,12 @@ export default function Hero() {
               </div>
             ))}
           </motion.div>
+        </div>
+        {/* Open 3D Viewport Column on Desktop */}
+        <div className="hidden lg:flex lg:col-span-5 items-end justify-end h-[420px] pointer-events-none">
+          <div className="rounded-2xl border border-white/10 bg-[#060b16]/60 backdrop-blur-md px-4 py-2.5 font-mono text-[11px] text-cyan-200/90">
+            INTERACTIVE 3D WEBGL · USE HUD BELOW TO SWITCH MODES OR ORBIT
+          </div>
         </div>
       </div>
     </section>

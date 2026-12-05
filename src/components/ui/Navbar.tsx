@@ -2,12 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Command, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { usePortfolio } from "@/components/context/PortfolioContext";
 
 const NAV_LINKS = [
   { label: "Philosophy", href: "#philosophy" },
   { label: "Architecture", href: "#architecture" },
+  { label: "Ask AI", href: "#ask-ai" },
   { label: "Systems", href: "#systems" },
   { label: "Experience", href: "#experience" },
   { label: "Stack", href: "#stack" },
@@ -16,6 +18,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { setCommandOpen } = usePortfolio();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -76,8 +79,18 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* CTA + Command Palette + Mobile Toggle */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              title="Open Command Palette (Ctrl+K)"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] px-3 py-2 font-mono text-xs text-slate-300 transition-colors"
+            >
+              <Command className="h-3.5 w-3.5 text-cyan-400" />
+              <span>K</span>
+            </button>
+
             <a
               href="#contact"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cyan-200 transition-all"
